@@ -1,0 +1,52 @@
+---
+description: Naming conventions for the isolated IA-driven demo workspace.
+globs:
+  - "src/app/ai-demo/**/*"
+  - "src/app/api/ai-demo/**/*"
+  - "src/modules/ai-demo/**/*"
+alwaysApply: false
+---
+
+# Naming Conventions
+
+These rules apply only to the isolated IA-driven demo area.
+
+## Scope Safety
+
+- Only create or update files inside:
+  - `src/app/ai-demo`
+  - `src/app/api/ai-demo`
+  - `src/modules/ai-demo`
+- Do not rename, move, delete, or rewrite existing production files.
+- Do not modify `admin`, `usuario`, auth, sockets, backend, or real ticket flows.
+
+## Files And Folders
+
+- Use kebab-case for route folders: `ai-demo`, `api/ai-demo/users`.
+- Use PascalCase for React component files: `DemoUserTable.tsx`.
+- Use camelCase for hooks and utilities: `useDemoUsers.ts`, `mockUsers.ts`.
+- Use singular names for type files when they represent shared contracts: `types.ts`.
+- Keep test filenames close to their target: `useUserSearch.test.ts`.
+
+## Code Symbols
+
+- React components must use PascalCase: `DemoDashboard`.
+- Custom hooks must start with `use`: `useUserSearch`.
+- TypeScript types must use PascalCase: `DemoUser`, `DemoUserStatus`.
+- Constants must use camelCase unless they are immutable configuration maps, where descriptive names are preferred: `statusLabels`, `statusClasses`.
+- Event handlers should describe intent: `handleSearchChange`, `handleStatusFilterChange`.
+
+## Demo Prefix
+
+- Prefix shared demo components and types with `Demo` when they could be confused with production concepts.
+- Examples:
+  - `DemoUser`
+  - `DemoDashboard`
+  - `DemoStatusBadge`
+- Avoid generic names such as `UserTable`, `Dashboard`, or `StatusBadge` inside this workspace.
+
+## Language And Copy
+
+- User-facing text may be in Spanish for the academic demo.
+- Technical identifiers must remain in English for consistency with the existing codebase and common Next.js conventions.
+- Avoid ambiguous labels. Prefer names that explain the domain role clearly.

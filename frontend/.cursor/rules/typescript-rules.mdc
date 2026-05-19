@@ -1,0 +1,63 @@
+---
+description: Strict TypeScript rules for the isolated IA-driven demo.
+globs:
+  - "src/app/ai-demo/**/*"
+  - "src/app/api/ai-demo/**/*"
+  - "src/modules/ai-demo/**/*"
+alwaysApply: false
+---
+
+# TypeScript Rules
+
+These rules apply TypeScript discipline to the demo without forcing a migration of the production JavaScript code.
+
+## Scope
+
+- Use TypeScript only inside:
+  - `src/app/ai-demo`
+  - `src/app/api/ai-demo`
+  - `src/modules/ai-demo`
+- Do not convert existing `.js` or `.jsx` production files to TypeScript.
+- Do not create or change global TypeScript configuration unless explicitly approved.
+
+## Strictness
+
+- Avoid `any`.
+- Prefer `unknown` for unknown errors or external values, then narrow safely.
+- Type component props explicitly.
+- Type hook return values explicitly when it improves readability or establishes a contract.
+- Use union types for controlled states such as status, role, filter, or variant.
+- Use `Record<Union, Value>` for label maps and class maps.
+
+## Data Contracts
+
+- Centralize demo domain types in `src/modules/ai-demo/types.ts`.
+- API Route responses must use exported response types.
+- Mock data must satisfy the shared `DemoUser` shape.
+- Do not duplicate equivalent type definitions across files.
+
+## React Patterns
+
+- Use typed props objects for components.
+- Keep derived values typed through `useMemo` when the result is reused or non-trivial.
+- Do not store derived state when it can be calculated from existing state.
+- Keep custom hooks focused and predictable.
+- A hook that fetches data should expose `data`, `loading`, and `error` states or similarly explicit names.
+
+## Error Handling
+
+- Narrow caught errors with `instanceof Error`.
+- Provide safe fallback messages.
+- Do not expose stack traces or implementation details in user-facing demo UI.
+
+## Imports
+
+- Use `import type` for type-only imports.
+- Keep imports local to the demo module unless using stable framework or library imports.
+- Do not import from production services, sockets, auth, admin, usuario, or backend code.
+
+## Maintainability
+
+- Prefer clear types over clever generic abstractions.
+- Do not add abstractions until there is real duplication or a clear extension point.
+- Keep TypeScript examples understandable for an academic audience.

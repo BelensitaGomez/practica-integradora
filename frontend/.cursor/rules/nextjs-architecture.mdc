@@ -1,0 +1,68 @@
+---
+description: Next.js App Router architecture rules for the IA-driven demo.
+globs:
+  - "src/app/ai-demo/**/*"
+  - "src/app/api/ai-demo/**/*"
+  - "src/modules/ai-demo/**/*"
+alwaysApply: false
+---
+
+# Next.js Architecture Rules
+
+These rules protect the production application while allowing a controlled IA-driven development demo.
+
+## Non-Destructive Scope
+
+- Work only inside the IA demo boundaries:
+  - `src/app/ai-demo`
+  - `src/app/api/ai-demo`
+  - `src/modules/ai-demo`
+- Do not change production routes, layouts, middleware/proxy, auth, sockets, services, or backend code.
+- Do not modify global configuration unless explicitly requested and justified.
+- Do not introduce real database calls, real authentication, or real ticket operations in the demo.
+
+## App Router
+
+- Use Next.js App Router conventions.
+- Pages belong in `src/app/ai-demo`.
+- API Routes belong in `src/app/api/ai-demo`.
+- Keep route handlers small and deterministic.
+- Mock API Routes must return static or locally derived data from `src/modules/ai-demo/data`.
+
+## Module Boundary
+
+- Shared demo logic belongs in `src/modules/ai-demo`.
+- Components belong in `src/modules/ai-demo/components`.
+- Hooks belong in `src/modules/ai-demo/hooks`.
+- Mock data belongs in `src/modules/ai-demo/data`.
+- Shared contracts belong in `src/modules/ai-demo/types.ts`.
+
+## UI And Logic Separation
+
+- Keep pages thin. A page should compose the module entry component and avoid business logic.
+- Keep React components focused on rendering and local UI interactions.
+- Extract reusable stateful behavior into custom hooks.
+- Extract pure transformations or calculations before duplicating logic.
+- Do not mix data fetching, filtering, table rendering, and styling in one large component unless the component is intentionally small.
+
+## Client And Server Components
+
+- Use Server Components by default when no client interaction is required.
+- Add `"use client"` only to components that use hooks, browser APIs, or interactive state.
+- Do not mark entire route trees as client components unnecessarily.
+- API Route handlers must remain server-side and must not import client-only modules.
+
+## Tailwind Usage
+
+- Use Tailwind utility classes directly for demo UI.
+- Prefer readable, consistent spacing and color scales.
+- Avoid one-off inline styles unless a value cannot be expressed safely with Tailwind.
+- Keep responsive behavior explicit with `sm:`, `md:`, `lg:`, or `xl:` variants.
+- Use accessible focus states for inputs and buttons.
+
+## Scalability
+
+- Favor small composable components over monolithic UI blocks.
+- Keep data shapes typed and centralized.
+- Avoid duplicate status labels, role names, or class maps across components.
+- Design demo code so new filters, columns, or metrics can be added without rewriting the whole dashboard.

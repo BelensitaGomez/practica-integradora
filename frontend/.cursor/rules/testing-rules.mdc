@@ -1,0 +1,60 @@
+---
+description: Testing rules for safe TDD inside the IA-driven demo workspace.
+globs:
+  - "src/modules/ai-demo/**/*"
+  - "src/app/ai-demo/**/*"
+  - "src/app/api/ai-demo/**/*"
+alwaysApply: false
+---
+
+# Testing Rules
+
+These rules define safe, focused tests for the IA-driven demo.
+
+## Scope
+
+- Write tests only for the isolated demo area.
+- Do not add or modify tests for production `admin`, `usuario`, auth, sockets, backend, or ticket flows unless explicitly requested.
+- Do not change global test configuration without explaining the impact first.
+
+## Preferred Tools
+
+- Use Vitest for unit tests.
+- Use React Testing Library for component behavior tests.
+- Keep tests deterministic and independent from real APIs, auth, sockets, database, or backend services.
+
+## TDD Workflow
+
+- Start with one small failing test.
+- Implement the minimum code needed to pass.
+- Refactor only inside the demo workspace.
+- Run the smallest relevant test command first, then broader validation if needed.
+
+## What To Test
+
+- Test pure filtering, sorting, and metric calculations.
+- Test reusable components through user-visible output.
+- Test custom hooks through observable behavior, not implementation details.
+- Test API Route response shape when useful and safe.
+
+## What To Avoid
+
+- Do not test production pages as part of the demo.
+- Do not rely on real network calls.
+- Do not mock production auth, sockets, or backend flows.
+- Do not introduce brittle snapshots for large UI sections.
+- Do not assert Tailwind class strings unless the class controls a critical semantic state.
+
+## Test Quality
+
+- Use clear test names that describe behavior.
+- Prefer accessible queries such as role, label, text, and placeholder.
+- Keep setup small and readable.
+- Avoid testing multiple unrelated behaviors in one test.
+- Use mock data from the demo module when possible.
+
+## Productivity
+
+- Add tests next to the demo module they validate or under a demo-specific test folder.
+- Keep tests short enough to explain during a 7-10 minute academic video.
+- Favor examples that clearly show the red-green-refactor cycle.
