@@ -21,6 +21,7 @@ export function useUserSearch(users: DemoUser[], query: string): DemoUser[] {
         user.role,
         user.status,
         user.department,
+        user.ticketsResolved.toString(),
       ]
         .join(" ")
         .toLowerCase();
