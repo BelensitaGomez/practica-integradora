@@ -1,44 +1,19 @@
 "use client";
 
 import { Search, ShieldCheck, Sparkles, Users } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
+import { useDemoMetrics } from "../hooks/useDemoMetrics";
 import { useDemoUsers } from "../hooks/useDemoUsers";
 import { useUserSearch } from "../hooks/useUserSearch";
-import type { DemoDashboardMetric } from "../types";
 import { DemoMetricCard } from "./DemoMetricCard";
 import { DemoUserTable } from "./DemoUserTable";
 
 export function DemoDashboard() {
   const [query, setQuery] = useState("");
   const { users, loading, error } = useDemoUsers();
+  const metrics = useDemoMetrics(users);
   const filteredUsers = useUserSearch(users, query);
-
-  const metrics = useMemo<DemoDashboardMetric[]>(
-    () => [
-      {
-        label: "Usuarios demo",
-        value: users.length,
-        hint: "Datos mock aislados",
-      },
-      {
-        label: "Activos",
-        value: users.filter((user) => user.status === "active").length,
-        hint: "Listos para operar",
-      },
-      {
-        label: "Pendientes",
-        value: users.filter((user) => user.status === "pending").length,
-        hint: "Casos para revisar",
-      },
-      {
-        label: "Tickets resueltos",
-        value: users.reduce((total, user) => total + user.ticketsResolved, 0),
-        hint: "Indicador academico",
-      },
-    ],
-    [users],
-  );
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-950">

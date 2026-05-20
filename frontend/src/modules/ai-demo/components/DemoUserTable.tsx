@@ -1,4 +1,5 @@
 import type { DemoUser } from "../types";
+import { DemoEmptyState } from "./DemoEmptyState";
 import { DemoStatusBadge } from "./DemoStatusBadge";
 
 type DemoUserTableProps = {
@@ -8,9 +9,11 @@ type DemoUserTableProps = {
 export function DemoUserTable({ users }: DemoUserTableProps) {
   if (users.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-        No se encontraron usuarios para esta busqueda.
-      </div>
+      <DemoEmptyState
+        actionLabel="Ajusta el termino de busqueda e intenta nuevamente."
+        description="No hay usuarios mock que coincidan con los filtros actuales de la demo."
+        title="Sin resultados"
+      />
     );
   }
 
